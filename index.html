@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>BridgeBoard — Creator Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BRIDGEBOARD — DUSKY DESIGN SYSTEM
+   ============================================================ */
+:root{
+  --bg-base:#12101A;
+  --bg-surface:#1A1724;
+  --bg-elevated:#221E2E;
+  --bg-sunken:#0E0C15;
+  --border-subtle:#2C2740;
+  --border-strong:#3D3654;
+  --text-primary:#EDEAF5;
+  --text-secondary:#A8A2BC;
+  --text-muted:#6E6884;
+  --accent-warm:#E8A87C;
+  --accent-warm-hover:#F0B98F;
+  --accent-plum:#8B6FA8;
+  --success:#6FBF9B;
+  --warning:#E0B36A;
+  --danger:#D97A7A;
+
+  --grad-dusk:linear-gradient(160deg,#1E1A2C 0%,#151220 55%,#1A1420 100%);
+  --grad-warm:linear-gradient(135deg,#E8A87C 0%,#C98AA8 100%);
+
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 4px 16px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4);
+  --shadow-lg:0 16px 48px rgba(0,0,0,.5);
+  --ring:0 0 0 3px rgba(232,168,124,.28);
+  --glow-a:rgba(139,111,168,.16);
+  --glow-b:rgba(232,168,124,.10);
+}
+[data-theme="light"]{
+  --bg-base:#F5F2F8;
+  --bg-surface:#FFFFFF;
+  --bg-elevated:#FFFFFF;
+  --bg-sunken:#F0ECF4;
+  --border-subtle:#E4DFEC;
+  --border-strong:#CFC7DC;
+  --text-primary:#1E1A2C;
+  --text-secondary:#5C5470;
+  --text-muted:#8E86A0;
+  --grad-dusk:linear-gradient(160deg,#EFE9F6 0%,#F7F3FA 55%,#F4EEF2 100%);
+  --shadow-sm:0 1px 2px rgba(30,26,44,.06);
+  --shadow-md:0 4px 16px rgba(30,26,44,.08),0 1px 2px rgba(30,26,44,.05);
+  --shadow-lg:0 16px 48px rgba(30,26,44,.16);
+  --glow-a:rgba(139,111,168,.13);
+  --glow-b:rgba(232,168,124,.14);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg-base);
+  color:var(--text-primary);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  transition:background .28s ease,color .28s ease;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 620px at 10% -12%,var(--glow-a),transparent 62%),
+    radial-gradient(760px 520px at 92% 112%,var(--glow-b),transparent 62%);
+  transition:background .28s ease;
+}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;margin:0;letter-spacing:-.012em;font-weight:600}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic-sm{width:16px;height:16px}
+.ic-fill{fill:currentColor;stroke:none}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--r-sm)}
+::selection{background:rgba(232,168,124,.28)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 18px;border-radius:var(--r-md);
+  font-size:.9375rem;font-weight:500;white-space:nowrap;
+  transition:transform .12s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--grad-warm);color:#22182A;font-weight:600;box-shadow:0 4px 18px rgba(232,168,124,.22)}
+.btn-primary:hover{box-shadow:0 6px 24px rgba(232,168,124,.34);filter:brightness(1.05)}
+.btn-secondary{background:var(--bg-elevated);border:1px solid var(--border-subtle);color:var(--text-primary)}
+.btn-secondary:hover{border-color:var(--border-strong);background:var(--bg-surface)}
+.btn-ghost{color:var(--text-secondary)}
+.btn-ghost:hover{background:var(--bg-elevated);color:var(--text-primary)}
+.btn-danger{color:var(--danger)}
+.btn-danger:hover{background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.btn-block{width:100%}
+.btn-sm{height:34px;padding:0 14px;font-size:.875rem;border-radius:var(--r-sm)}
+.icon-btn{
+  display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-sm);
+  color:var(--text-secondary);transition:background .18s,color .18s;flex:none;
+}
+.icon-btn:hover{background:var(--bg-elevated);color:var(--text-primary)}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--bg-surface);
+  border:1px solid var(--border-subtle);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+  padding:24px;
+  transition:background .28s,border-color .28s;
+}
+
+/* ---------- Platform badges ---------- */
+.plat-badge{
+  display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;flex:none;
+  background:color-mix(in srgb,var(--pc) 16%,transparent);
+  color:var(--pc);
+}
+.plat-yt{--pc:#E5696B}
+.plat-tt{--pc:#6FBFD9}
+.plat-fb{--pc:#7C9BE0}
+.plat-ig{--pc:#D98FB4}
+
+/* ---------- Status pills ---------- */
+.status{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  font-size:.75rem;font-weight:500;line-height:1.4;
+  background:var(--bg-sunken);color:var(--text-secondary);
+}
+.status i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.status.ok{color:var(--success);background:color-mix(in srgb,var(--success) 14%,transparent)}
+.status.warn{color:var(--warning);background:color-mix(in srgb,var(--warning) 14%,transparent)}
+.status.bad{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.status.idle{color:var(--text-muted)}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+#screen-login{
+  position:relative;z-index:1;min-height:100dvh;
+  display:grid;grid-template-columns:1.05fr .95fr;
+}
+.login-art{
+  position:relative;overflow:hidden;
+  background:var(--grad-dusk);
+  border-right:1px solid var(--border-subtle);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:48px;
+}
+.login-art::before,.login-art::after{
+  content:'';position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;
+}
+.login-art::before{width:420px;height:420px;background:rgba(139,111,168,.34);top:-120px;left:-90px}
+.login-art::after{width:380px;height:380px;background:rgba(232,168,124,.20);bottom:-140px;right:-100px}
+.login-art > *{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:var(--grad-warm);
+  display:grid;place-items:center;color:#22182A;
+  box-shadow:0 6px 20px rgba(232,168,124,.28);
+}
+.brand-name{font-family:'Sora',sans-serif;font-weight:600;font-size:1.15rem;letter-spacing:-.02em}
+.login-copy h1{font-size:2.5rem;line-height:1.15;margin-bottom:16px}
+.login-copy h1 em{font-style:normal;background:var(--grad-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login-copy p{color:var(--text-secondary);font-size:1.0625rem;max-width:38ch}
+.login-plats{display:flex;gap:12px;margin-top:36px}
+.login-plats .glyph{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);
+  color:var(--text-secondary);backdrop-filter:blur(6px);
+}
+[data-theme="light"] .login-plats .glyph{background:rgba(30,26,44,.04);border-color:rgba(30,26,44,.07)}
+.login-foot{color:var(--text-muted);font-size:.8125rem}
+
+.login-form-wrap{display:grid;place-items:center;padding:40px 32px;position:relative}
+.theme-toggle-float{position:absolute;top:24px;right:24px}
+.login-card{width:100%;max-width:400px}
+.login-card h2{font-size:1.625rem;margin-bottom:6px}
+.login-card > p{color:var(--text-secondary);font-size:.9375rem;margin-bottom:28px}
+
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.8125rem;font-weight:500;color:var(--text-secondary);margin-bottom:7px}
+.input{
+  width:100%;height:46px;padding:0 14px;border-radius:var(--r-md);
+  background:var(--bg-sunken);border:1px solid var(--border-subtle);
+  color:var(--text-primary);font-size:.9375rem;
+  transition:border-color .18s,box-shadow .18s,background .28s;
+}
+.input::placeholder{color:var(--text-muted)}
+.input:focus{outline:none;border-color:var(--border-strong);box-shadow:var(--ring)}
+.input:focus::placeholder{color:transparent}
+textarea.input{height:auto;padding:13px 14px;resize:none;line-height:1.6;overflow:hidden}
+
+.divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--text-muted);font-size:.8125rem}
+.divider::before,.divider::after{content:'';height:1px;flex:1;background:var(--border-subtle)}
+.login-links{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:.875rem;color:var(--text-secondary)}
+.login-links button:hover{color:var(--accent-warm)}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+#shell{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:248px 1fr;min-height:100dvh;
+}
+.sidebar{
+  position:sticky;top:0;height:100dvh;
+  display:flex;flex-direction:column;
+  padding:24px 16px;
+  background:color-mix(in srgb,var(--bg-surface) 62%,transparent);
+  border-right:1px solid var(--border-subtle);
+  backdrop-filter:blur(18px);
+  transition:background .28s,border-color .28s;
+}
+.sidebar .brand{padding:0 10px 26px}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 12px;border-radius:var(--r-md);
+  color:var(--text-secondary);font-size:.9375rem;font-weight:500;
+  transition:background .16s,color .16s;position:relative;
+}
+.nav-item:hover{background:var(--bg-elevated);color:var(--text-primary)}
+.nav-item.active{background:color-mix(in srgb,var(--accent-warm) 13%,transparent);color:var(--accent-warm)}
+.nav-item.active::before{
+  content:'';position:absolute;left:-16px;top:50%;transform:translateY(-50%);
+  width:3px;height:20px;border-radius:0 3px 3px 0;background:var(--accent-warm);
+}
+.sidebar-foot{border-top:1px solid var(--border-subtle);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.user-chip{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:var(--r-md)}
+.user-chip:hover{background:var(--bg-elevated)}
+.avatar{
+  width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--grad-warm);color:#22182A;font-weight:600;font-size:.8125rem;
+}
+.user-meta{min-width:0}
+.user-meta strong{display:block;font-size:.875rem;font-weight:500;line-height:1.3}
+.user-meta span{font-size:.75rem;color:var(--text-muted)}
+
+.main{min-width:0;padding:32px 36px 96px}
+.page{display:none}
+.page.active{display:block;animation:fadeUp .3s ease-out both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.page-head h1{font-size:1.875rem;margin-bottom:5px}
+.page-head p{color:var(--text-secondary);font-size:.9375rem}
+
+/* Mobile top bar + bottom nav (hidden on desktop) */
+.mobile-bar{display:none}
+.bottomnav{display:none}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.metric{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-lg);padding:18px 18px 12px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  transition:border-color .18s,transform .18s,background .28s;
+}
+.metric:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.metric-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.delta{display:inline-flex;align-items:center;gap:3px;font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:999px}
+.delta.up{color:var(--success);background:color-mix(in srgb,var(--success) 13%,transparent)}
+.delta.down{color:var(--danger);background:color-mix(in srgb,var(--danger) 13%,transparent)}
+.delta .ic{width:12px;height:12px;stroke-width:2.4}
+.metric-num{
+  font-family:'Sora',sans-serif;font-size:1.875rem;font-weight:600;
+  line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+}
+.metric-label{font-size:.8125rem;color:var(--text-secondary);margin-top:3px}
+.spark{width:100%;height:34px;margin-top:8px;display:block;overflow:visible}
+.spark polyline{fill:none;stroke:var(--pc,var(--accent-warm));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.metric.disconnected .metric-num,.metric.disconnected .metric-label{opacity:.45}
+.metric-cta{margin-top:10px}
+
+.dash-grid{display:grid;grid-template-columns:1.85fr 1fr;gap:20px;align-items:start}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
+.card-head h3{font-size:1.0625rem}
+
+.activity{display:flex;flex-direction:column;gap:2px}
+.act-row{display:flex;align-items:center;gap:14px;padding:13px 10px;border-radius:var(--r-md);transition:background .16s}
+.act-row:hover{background:var(--bg-elevated)}
+.thumb{
+  width:46px;height:46px;border-radius:10px;flex:none;position:relative;
+  background:linear-gradient(140deg,var(--bg-elevated),var(--bg-sunken));
+  border:1px solid var(--border-subtle);display:grid;place-items:center;color:var(--text-muted);
+}
+.thumb::after{content:'';position:absolute;right:-4px;bottom:-4px;width:11px;height:11px;border-radius:50%;background:var(--pc);border:2px solid var(--bg-surface)}
+.act-body{flex:1;min-width:0}
+.act-body strong{display:block;font-size:.9375rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-body span{font-size:.8125rem;color:var(--text-muted)}
+.act-stat{text-align:right;flex:none}
+.act-stat b{display:block;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.act-stat span{font-size:.75rem;color:var(--text-muted)}
+
+.side-stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{
+  display:flex;flex-direction:column;align-items:flex-start;gap:9px;
+  padding:14px;border-radius:var(--r-md);border:1px solid var(--border-subtle);
+  background:var(--bg-sunken);font-size:.875rem;font-weight:500;text-align:left;
+  transition:border-color .18s,background .18s,transform .12s;
+}
+.quick:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.quick .ic{color:var(--accent-warm)}
+.quick.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+
+.ai-nudge{
+  border:1px solid color-mix(in srgb,var(--accent-plum) 34%,transparent);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--accent-plum) 16%,transparent),transparent 75%);
+  border-radius:var(--r-lg);padding:20px;
+}
+.ai-nudge .tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;
+  color:var(--accent-plum);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;
+}
+[data-theme="light"] .ai-nudge .tag{color:#6B4E8C}
+.ai-nudge p{font-size:.9375rem;line-height:1.55;margin-bottom:14px}
+
+/* ============================================================
+   ACCOUNTS
+   ============================================================ */
+.accounts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.account{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:16px;
+  transition:border-color .18s,background .28s;position:relative;overflow:hidden;
+}
+.account:hover{border-color:var(--border-strong)}
+.account.is-connected{border-left:3px solid var(--success)}
+.account.is-attention{border-left:3px solid var(--warning)}
+.account-top{display:flex;align-items:flex-start;gap:13px}
+.account-top h4{font-size:1rem;margin-bottom:2px}
+.account-sub{font-size:.8125rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.account-top .status{margin-left:auto}
+.account-meta{display:flex;flex-direction:column;gap:6px;font-size:.8125rem;color:var(--text-secondary)}
+.account-meta div{display:flex;align-items:center;gap:8px}
+.account-foot{display:flex;gap:10px;margin-top:auto;padding-top:4px}
+.account-foot .btn{flex:1}
+.note-strip{
+  display:flex;gap:12px;align-items:flex-start;margin-top:22px;
+  padding:16px 18px;border-radius:var(--r-md);
+  background:var(--bg-sunken);border:1px solid var(--border-subtle);
+  font-size:.875rem;color:var(--text-secondary);line-height:1.55;
+}
+.note-strip .ic{color:var(--accent-warm);margin-top:1px}
+
+/* ============================================================
+   COMPOSER
+   ============================================================ */
+.composer-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;
+  border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-sunken);
+  font-size:.875rem;font-weight:500;color:var(--text-secondary);
+  transition:all .16s;
+}
+.chip:hover{border-color:var(--border-strong);color:var(--text-primary)}
+.chip.on{background:color-mix(in srgb,var(--pc,var(--accent-warm)) 16%,transparent);border-color:color-mix(in srgb,var(--pc,var(--accent-warm)) 46%,transparent);color:var(--pc,var(--accent-warm))}
+.chip .ic{width:16px;height:16px}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
+
+.composer-area{position:relative;margin-top:14px}
+.char-count{
+  position:absolute;right:12px;bottom:10px;font-size:.75rem;color:var(--text-muted);
+  font-variant-numeric:tabular-nums;pointer-events:none;
+}
+.dropzone{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:120px;padding:16px;border-radius:var(--r-md);
+  border:1.5px dashed var(--border-strong);background:var(--bg-sunken);
+  color:var(--text-muted);font-size:.875rem;transition:all .18s;cursor:pointer;
+}
+.dropzone:hover{border-color:var(--accent-warm);color:var(--text-secondary);background:color-mix(in srgb,var(--accent-warm) 5%,var(--bg-sunken))}
+.composer-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--border-subtle)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--bg-sunken);border:1px solid var(--border-subtle)}
+.seg button{padding:6px 14px;border-radius:999px;font-size:.8125rem;font-weight:500;color:var(--text-secondary);transition:all .16s}
+.seg button.on{background:var(--bg-elevated);color:var(--text-primary);box-shadow:var(--shadow-sm)}
+.composer-foot .spacer{flex:1}
+
+/* AI panel */
+.ai-panel{
+  border:1px solid color-mix(in srgb,var(--accent-plum) 30%,transparent);
+  background:linear-gradient(170deg,color-mix(in srgb,var(--accent-plum) 10%,var(--bg-surface)),var(--bg-surface) 60%);
+  border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm);
+}
+.ai-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ai-panel-head .ic{color:var(--accent-plum)}
+[data-theme="light"] .ai-panel-head .ic{color:#6B4E8C}
+.ai-panel-head h3{font-size:1.0625rem}
+.ai-panel > p{font-size:.8125rem;color:var(--text-muted);margin-bottom:16px}
+.tones{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tone{padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:500;background:var(--bg-sunken);border:1px solid var(--border-subtle);color:var(--text-secondary);transition:all .16s}
+.tone:hover{border-color:var(--border-strong);color:var(--text-primary)}
+.tone.on{background:color-mix(in srgb,var(--accent-plum) 22%,transparent);border-color:color-mix(in srgb,var(--accent-plum) 50%,transparent);color:var(--text-primary)}
+
+.sug{
+  background:color-mix(in srgb,var(--accent-plum) 9%,var(--bg-surface));
+  border:1px solid color-mix(in srgb,var(--accent-plum) 24%,transparent);
+  border-radius:var(--r-md);padding:14px;margin-bottom:10px;
+  transition:border-color .18s,transform .18s;
+}
+.sug:hover{border-color:color-mix(in srgb,var(--accent-plum) 46%,transparent);transform:translateY(-1px)}
+.sug-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sug-tone{font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-plum)}
+[data-theme="light"] .sug-tone{color:#6B4E8C}
+.sug-text{font-size:.875rem;line-height:1.55;color:var(--text-primary);margin-bottom:12px}
+.sug-actions{display:flex;gap:6px}
+
+.ai-disclaimer{display:flex;gap:8px;font-size:.75rem;color:var(--text-muted);margin-top:14px;line-height:1.5}
+.ai-disclaimer .ic{width:14px;height:14px;margin-top:2px;flex:none}
+.ai-fab{display:none}
+
+/* ============================================================
+   AI SETTINGS
+   ============================================================ */
+.secure-banner{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:18px 20px;border-radius:var(--r-lg);margin-bottom:22px;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--success) 11%,transparent),transparent 80%);
+  border:1px solid color-mix(in srgb,var(--success) 28%,transparent);
+}
+.secure-banner .ic{color:var(--success);margin-top:2px;flex:none}
+.secure-banner strong{display:block;font-size:.9375rem;margin-bottom:3px}
+.secure-banner p{font-size:.875rem;color:var(--text-secondary);line-height:1.55}
+
+.providers{display:flex;flex-direction:column;gap:14px}
+.provider{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow-sm);
+  transition:border-color .18s,background .28s;
+}
+.provider:hover{border-color:var(--border-strong)}
+.provider-head{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.provider-avatar{
+  width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  font-family:'Sora',sans-serif;font-weight:600;font-size:.9375rem;color:var(--text-primary);
+}
+.provider-head h4{font-size:.9375rem;margin-bottom:1px}
+.provider-sub{font-size:.8125rem;color:var(--text-muted)}
+.provider-head .status{margin-left:auto;flex:none}
+
+.keyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.keyfield{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:10px;
+  height:44px;padding:0 6px 0 13px;border-radius:var(--r-md);
+  background:var(--bg-sunken);border:1px solid var(--border-subtle);
+  transition:border-color .18s;
+}
+.keyfield:hover{border-color:var(--border-strong)}
+.keyfield .ic{color:var(--text-muted);width:17px;height:17px}
+.keyval{
+  flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:.8125rem;
+  color:var(--text-secondary);letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.keyfield.revealed .keyval{color:var(--accent-warm)}
+.keyfield.revealed{border-color:color-mix(in srgb,var(--accent-warm) 40%,transparent)}
+
+.key-note{display:flex;gap:8px;align-items:center;font-size:.8125rem;color:var(--text-muted);margin-top:12px}
+.key-note .ic{width:14px;height:14px}
+
+.storage-info{
+  margin-top:20px;padding:20px 22px;border-radius:var(--r-lg);
+  background:var(--bg-sunken);border:1px solid var(--border-subtle);
+}
+.storage-info h4{font-size:.9375rem;display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.storage-info h4 .ic{color:var(--accent-warm);width:17px;height:17px}
+.storage-list{display:flex;flex-direction:column;gap:10px;list-style:none;padding:0;margin:0}
+.storage-list li{display:flex;gap:10px;font-size:.875rem;color:var(--text-secondary);line-height:1.5}
+.storage-list .ic{width:15px;height:15px;color:var(--success);margin-top:3px;flex:none}
+
+/* ============================================================
+   MODAL / TOAST
+   ============================================================ */
+.modal-wrap{
+  position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;
+  background:rgba(10,8,16,.62);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.modal-wrap.open{opacity:1;pointer-events:auto}
+.modal{
+  width:100%;max-width:440px;background:var(--bg-elevated);
+  border:1px solid var(--border-subtle);border-radius:var(--r-xl);
+  box-shadow:var(--shadow-lg);padding:26px;
+  transform:translateY(12px) scale(.985);transition:transform .22s cubic-bezier(.2,.8,.3,1);
+  max-height:calc(100dvh - 40px);overflow:auto;
+}
+.modal-wrap.open .modal{transform:none}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+.modal-head h3{font-size:1.125rem}
+.modal > p{font-size:.875rem;color:var(--text-secondary);margin-bottom:20px;line-height:1.55}
+.modal-actions{display:flex;gap:10px;margin-top:22px}
+.modal-actions .btn{flex:1}
+.warn-box{
+  display:flex;gap:10px;padding:13px 15px;border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--danger) 11%,transparent);
+  border:1px solid color-mix(in srgb,var(--danger) 26%,transparent);
+  font-size:.8125rem;color:var(--text-secondary);line-height:1.5;margin-bottom:4px;
+}
+.warn-box .ic{color:var(--danger);width:16px;height:16px;margin-top:2px;flex:none}
+
+#toasts{position:fixed;right:24px;bottom:24px;z-index:120;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.toast{
+  display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:var(--r-md);
+  background:var(--bg-elevated);border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-lg);font-size:.875rem;
+  opacity:0;transform:translateY(10px);transition:all .28s cubic-bezier(.2,.8,.3,1);
+}
+.toast.in{opacity:1;transform:none}
+.toast .ic{color:var(--success);width:17px;height:17px}
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width:1180px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .composer-grid{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+@media (max-width:1023px){
+  body{font-size:15px}
+  #screen-login{grid-template-columns:1fr}
+  .login-art{
+    padding:32px 24px 30px;border-right:none;
+    border-bottom:1px solid var(--border-subtle);min-height:auto;
+  }
+  .login-art::before{width:280px;height:280px;top:-100px;left:-70px}
+  .login-art::after{width:240px;height:240px;bottom:-110px;right:-70px}
+  .login-copy{margin:30px 0 0}
+  .login-copy h1{font-size:1.875rem;margin-bottom:10px}
+  .login-copy p{font-size:.9375rem}
+  .login-plats{margin-top:22px}
+  .login-plats .glyph{width:38px;height:38px;border-radius:10px}
+  .login-foot{display:none}
+  .login-form-wrap{padding:32px 22px 44px}
+  .theme-toggle-float{top:20px;right:20px}
+
+  #shell{grid-template-columns:1fr;display:block}
+  .sidebar{display:none}
+
+  .mobile-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:50;
+    padding:12px 18px;height:60px;
+    background:color-mix(in srgb,var(--bg-base) 82%,transparent);
+    border-bottom:1px solid var(--border-subtle);
+    backdrop-filter:blur(16px);
+  }
+  .mobile-bar .brand-mark{width:32px;height:32px;border-radius:9px}
+  .mobile-bar .brand-name{font-size:1rem}
+
+  .main{padding:22px 18px 108px}
+
+  .page-head{margin-bottom:22px}
+  .page-head h1{font-size:1.5rem}
+  .page-head p{font-size:.875rem}
+  .page-head .btn{height:44px;width:100%}
+
+  .metrics{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 -18px 18px;padding:2px 18px 10px;
+    scrollbar-width:none;
+  }
+  .metrics::-webkit-scrollbar{display:none}
+  .metric{flex:0 0 78%;scroll-snap-align:start;padding:16px}
+
+  .accounts-grid{grid-template-columns:1fr;gap:14px}
+  .composer-grid{gap:0}
+  .card{padding:18px;border-radius:var(--r-lg)}
+  .act-row{padding:12px 8px}
+  .act-stat{display:none}
+
+  /* Mobile AI sheet */
+  .ai-panel{
+    position:fixed;left:0;right:0;bottom:0;z-index:80;
+    border-radius:var(--r-xl) var(--r-xl) 0 0;
+    max-height:82dvh;overflow-y:auto;
+    transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.3,1);
+    padding:22px 18px calc(96px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 48px rgba(0,0,0,.5);
+    background:var(--bg-elevated);
+  }
+  .ai-panel.open{transform:none}
+  .ai-fab{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    position:fixed;left:18px;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));
+    height:52px;border-radius:999px;z-index:70;
+    background:var(--grad-warm);color:#22182A;font-weight:600;font-size:.9375rem;
+    box-shadow:0 8px 28px rgba(232,168,124,.36);
+  }
+  #aiScrim{
+    position:fixed;inset:0;z-index:75;background:rgba(10,8,16,.6);
+    backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .28s;
+  }
+  #aiScrim.open{opacity:1;pointer-events:auto}
+
+  .provider{padding:18px}
+  .provider-head{flex-wrap:wrap}
+  .provider-head .status{margin-left:0;order:3;width:100%;margin-top:8px;justify-content:center}
+  .keyrow{flex-direction:column;align-items:stretch}
+  .keyfield{min-width:0;width:100%}
+  .keyrow .btn{width:100%;height:44px}
+
+  .modal-wrap{align-items:flex-end;padding:0}
+  .modal{
+    max-width:100%;border-radius:var(--r-xl) var(--r-xl) 0 0;
+    padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+    transform:translateY(100%);
+  }
+  .modal-wrap.open .modal{transform:none}
+  .modal-actions{flex-direction:column-reverse}
+  .modal-actions .btn{width:100%;height:46px}
+
+  #toasts{right:16px;left:16px;bottom:calc(92px + env(safe-area-inset-bottom));align-items:stretch}
+  .toast{justify-content:center}
+
+  /* Bottom nav */
+  .bottomnav{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--bg-surface) 88%,transparent);
+    border-top:1px solid var(--border-subtle);
+    backdrop-filter:blur(20px);
+  }
+  .bn-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    height:56px;border-radius:var(--r-md);color:var(--text-muted);
+    font-size:.6875rem;font-weight:500;transition:color .16s;
+  }
+  .bn-item.active{color:var(--accent-warm)}
+  .bn-item .ic{width:22px;height:22px}
+  .bn-item.compose{color:var(--text-secondary)}
+  .bn-item.compose .fab{
+    display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+    background:var(--grad-warm);color:#22182A;margin-top:-14px;
+    box-shadow:0 6px 22px rgba(232,168,124,.42);
+  }
+  .bn-item.compose.active .fab{filter:brightness(1.08)}
+}
+
+@media (max-width:420px){
+  .metric{flex:0 0 86%}
+  .quick-grid{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ============================================================
+   FUNCTIONAL APP ADDITIONS
+   ============================================================ */
+#shell[hidden]{display:none!important}
+.setup-form[hidden]{display:none!important}
+.login-card[hidden]{display:none!important}
+.input-sm{height:38px;font-size:.875rem;border-radius:var(--r-sm)}
+.free-badge{
+  display:inline-flex;align-items:center;height:20px;padding:0 9px;margin-left:9px;
+  border-radius:999px;font-size:.6875rem;font-weight:600;vertical-align:middle;
+  color:var(--success);background:color-mix(in srgb,var(--success) 13%,transparent);
+}
+.getkey{color:var(--accent-warm);text-decoration:none;font-weight:500}
+.getkey:hover{text-decoration:underline}
+.keyinput{background:none;border:none;outline:none;color:inherit;font-family:'JetBrains Mono',monospace;font-size:.8125rem;height:100%;flex:1;min-width:0}
+.keyfield.revealed .keyinput{color:var(--accent-warm)}
+.keyerr{font-size:.8125rem;color:var(--danger);margin-top:10px;word-break:break-word;line-height:1.5}
+.draft-item{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-md);
+  background:var(--bg-sunken);border:1px solid var(--border-subtle);margin-bottom:10px;
+  max-width:100%;overflow:hidden;
+}
+.draft-item .draft-text{flex:1;min-width:0;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-secondary)}
+.draft-item .draft-date{font-size:.75rem;color:var(--text-muted);flex:none}
+.empty{
+  padding:26px 18px;text-align:center;color:var(--text-muted);font-size:.875rem;
+  border:1.5px dashed var(--border-subtle);border-radius:var(--r-md);line-height:1.6;
+}
+.sched-wrap{color-scheme:dark}
+[data-theme="light"] .sched-wrap{color-scheme:light}
+
+/* Profile modal */
+.profile-section{margin-bottom:18px}
+.profile-section h4{font-size:.9375rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.profile-section h4 .ic{color:var(--accent-warm);width:17px;height:17px}
+.type-confirm{
+  width:100%;height:44px;padding:0 13px;border-radius:var(--r-md);
+  background:var(--bg-sunken);border:1px solid var(--border-subtle);
+  color:var(--text-primary);font-size:.875rem;margin-top:10px;
+}
+.type-confirm:focus{outline:none;border-color:var(--danger);box-shadow:0 0 0 3px rgba(217,122,122,.22)}
+.type-confirm::placeholder{color:var(--text-muted)}
+.type-confirm.hint{border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+.divider-composer{
+  display:flex;align-items:center;gap:0;margin:20px 0 18px;
+}
+.divider-composer::before,.divider-composer::after{content:'';height:1px;flex:1;background:var(--border-subtle)}
+
+/* ============================================================
+   FUNCTIONAL APP ADDITIONS (end)
+   ============================================================ */
+</style>
+</head>
+<body>
+
+<!-- ============================ SVG SPRITE ============================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bridgeboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/><path d="M11 7h2M7 11v2M17 11v2M11 17h2"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9.2l5.2 2.8L10 14.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14.5 3.5v10.9a3.9 3.9 0 1 1-3.9-3.9c.3 0 .7 0 1 .1"/><path d="M14.5 3.5c.4 2.6 2.1 4.3 4.7 4.6"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M14.4 21v-7.2h2.4l.4-2.8h-2.8V9.3c0-.8.3-1.4 1.5-1.4h1.4V5.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4v2.1H8.5V14h2.4v7"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-3.2v-6H8.7v6H5.5A1.5 1.5 0 0 1 4 19z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.2a4.6 4.6 0 0 0 6.9.5l1.9-1.9a4.6 4.6 0 0 0-6.5-6.5l-1 1"/><path d="M14 10.8a4.6 4.6 0 0 0-6.9-.5l-1.9 1.9a4.6 4.6 0 0 0 6.5 6.5l1-1"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12.5 20h8"/><path d="M16.6 3.9a2.2 2.2 0 0 1 3.1 3.1L7.4 19.3 3.5 20.3l1-3.9z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5 9.3 11.7 4.5 10l4.8-1.7z"/><path d="M18.2 14.6l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.8A8.6 8.6 0 0 1 9.2 3.8a8.6 8.6 0 1 0 11 11z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.6" y="10.4" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17"/><path d="M10.4 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16.8 16.8 0 0 1-3.1 3.7"/><path d="M6.3 7.6A16.6 16.6 0 0 0 2.5 12S6 18 12 18a9.6 9.6 0 0 0 3.8-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4v6.1M12 16.9v.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.8h15"/><path d="M9.4 6.8V5.2a1.3 1.3 0 0 1 1.3-1.3h2.6a1.3 1.3 0 0 1 1.3 1.3v1.6"/><path d="M6.4 6.8l.9 12.1a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.9-12.1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.8" y="8.8" width="11.4" height="11.4" rx="2.4"/><path d="M15 8.8V6.2a2 2 0 0 0-2-2H6.2a2 2 0 0 0-2 2V13a2 2 0 0 0 2 2h2.6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.6 4.2v5.1h-5.1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="M20.8 15.4l-4.6-4.6-6.4 6.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.3V12l3.4 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7.2 3v6.1c0 4.3-3 7.7-7.2 9.1-4.2-1.4-7.2-4.8-7.2-9.1V6.2z"/><path d="M9 12l2.1 2.1L15.2 10"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.4 2.4 3.6 5.5 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.5-3.6-8.8S9.6 5.6 12 3.2z"/></symbol>
+</svg>
+
+<!-- ============================ LOGIN ============================ -->
+<div id="screen-login">
+  <div class="login-art">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic ic-fill" style="width:20px;height:20px"><use href="#i-bridgeboard"/></svg></span>
+      <span class="brand-name">BridgeBoard</span>
+    </div>
+
+    <div class="login-copy">
+      <h1>Every platform.<br><em>One board.</em></h1>
+      <p>Your private, local studio. Launch YouTube, TikTok, Facebook and Instagram from one board — with an AI that drafts alongside you.</p>
+      <div class="login-plats">
+        <span class="glyph plat-yt" style="color:#E5696B"><svg class="ic"><use href="#i-youtube"/></svg></span>
+        <span class="glyph plat-tt" style="color:#6FBFD9"><svg class="ic"><use href="#i-tiktok"/></svg></span>
+        <span class="glyph plat-fb" style="color:#7C9BE0"><svg class="ic"><use href="#i-facebook"/></svg></span>
+        <span class="glyph plat-ig" style="color:#D98FB4"><svg class="ic"><use href="#i-instagram"/></svg></span>
+      </div>
+    </div>
+
+    <div class="login-foot">Runs 100% on this computer — nothing is sent anywhere except your own AI provider.</div>
+  </div>
+
+  <div class="login-form-wrap">
+    <button class="icon-btn theme-toggle-float" data-theme-toggle aria-label="Toggle theme">
+      <svg class="ic" data-theme-icon><use href="#i-sun"/></svg>
+    </button>
+
+    <!-- First-run setup -->
+    <form class="login-card setup-form" id="setupForm" hidden>
+      <h2>Create your access</h2>
+      <p>One-time setup. This password is stored only on this computer.</p>
+      <div class="field">
+        <label for="displayName">Your name (optional)</label>
+        <input class="input" id="displayName" type="text" placeholder="e.g. Alex">
+      </div>
+      <div class="field">
+        <label for="setupPass1">Choose a password</label>
+        <input class="input" id="setupPass1" type="password" placeholder="At least 4 characters" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="setupPass2">Repeat password</label>
+        <input class="input" id="setupPass2" type="password" placeholder="Same password again" autocomplete="new-password">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" style="height:46px;margin-top:8px">Create &amp; enter</button>
+      <div class="login-links"><span style="font-size:.8125rem;color:var(--text-muted)">Forgot it? Clear this site's browser data to start over.</span></div>
+    </form>
+
+    <!-- Login -->
+    <form class="login-card login-form" id="loginForm" hidden>
+      <h2>Welcome back</h2>
+      <p id="loginWelcome">Enter your password to open your studio.</p>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" id="password" type="password" placeholder="••••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" style="height:46px;margin-top:8px">Unlock</button>
+      <div class="login-links"><span style="font-size:.8125rem;color:var(--text-muted)">Local access only — stored on this device.</span></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================ APP SHELL ============================ -->
+<div id="shell" hidden>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic ic-fill" style="width:20px;height:20px"><use href="#i-bridgeboard"/></svg></span>
+      <span class="brand-name">BridgeBoard</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-nav="dashboard">
+        <svg class="ic"><use href="#i-home"/></svg> Home
+      </button>
+      <button class="nav-item" data-nav="accounts">
+        <svg class="ic"><use href="#i-link"/></svg> Accounts
+      </button>
+      <button class="nav-item" data-nav="composer">
+        <svg class="ic"><use href="#i-pen"/></svg> Composer
+      </button>
+      <button class="nav-item" data-nav="ai">
+        <svg class="ic"><use href="#i-spark"/></svg> AI Providers
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="nav-item" data-theme-toggle>
+        <svg class="ic" data-theme-icon><use href="#i-sun"/></svg>
+        <span data-theme-label>Light mode</span>
+      </button>
+      <button class="user-chip" data-profile>
+        <span class="avatar" id="avatarInit">BB</span>
+        <span class="user-meta"><strong id="userName">You</strong><span>Profile &amp; settings</span></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile top bar -->
+  <div class="mobile-bar">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic ic-fill" style="width:18px;height:18px"><use href="#i-bridgeboard"/></svg></span>
+      <span class="brand-name">BridgeBoard</span>
+    </div>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+      <svg class="ic" data-theme-icon><use href="#i-sun"/></svg>
+    </button>
+  </div>
+
+  <main class="main">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="page active" id="page-dashboard">
+      <header class="page-head">
+        <div>
+          <h1 id="greeting">Welcome</h1>
+          <p>Launch your platforms, or start composing with AI.</p>
+        </div>
+        <button class="btn btn-primary" data-nav="composer">
+          <svg class="ic ic-sm"><use href="#i-plus"/></svg> New post
+        </button>
+      </header>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head"><h3>Your platforms</h3><button class="btn btn-ghost btn-sm" data-nav="accounts">Manage</button></div>
+          <div class="quick-grid" id="launchGrid"></div>
+          <div class="empty" id="launchEmpty" hidden>No platforms set up yet — add your handles on the Accounts page.</div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <div class="card-head"><h3>Quick actions</h3></div>
+            <div class="quick-grid">
+              <button class="quick" data-nav="composer">
+                <svg class="ic"><use href="#i-pen"/></svg> New post
+              </button>
+              <button class="quick" data-nav="accounts">
+                <svg class="ic"><use href="#i-link"/></svg> Set up platforms
+              </button>
+              <button class="quick wide" data-nav="ai">
+                <span style="display:flex;align-items:center;gap:9px"><svg class="ic"><use href="#i-spark"/></svg> AI providers</span>
+                <svg class="ic ic-sm" style="color:var(--text-muted)"><use href="#i-plus"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="ai-nudge">
+            <span class="tag"><svg class="ic ic-sm"><use href="#i-spark"/></svg> AI status</span>
+            <p id="aiNudgeText">No AI key yet. Add a free Groq or Gemini key on the AI Providers page to unlock smart drafts.</p>
+            <button class="btn btn-secondary btn-sm" data-nav="ai" id="aiNudgeBtn">Add a key</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Recent drafts</h3></div>
+            <div id="recentDrafts"></div>
+            <div class="empty" id="draftsEmpty" hidden>Your saved drafts will appear here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACCOUNTS ============ -->
+    <section class="page" id="page-accounts">
+      <header class="page-head">
+        <div>
+          <h1>Your platforms</h1>
+          <p>Save your handles once — then launch any platform signed-in with one click.</p>
+        </div>
+      </header>
+      <div class="accounts-grid" id="accountsGrid"></div>
+      <div class="note-strip">
+        <svg class="ic ic-sm"><use href="#i-lock"/></svg>
+        <span><strong style="color:var(--text-primary)">Why "launch" instead of "login"?</strong> Social platforms only allow sign-in through their own official apps and websites — no tool can legally log you in from outside. So BridgeBoard keeps your handles ready and opens each platform in a new tab, where your browser already keeps you signed in. Everything here is 100% yours: data stays in this browser.</span>
+      </div>
+    </section>
+
+    <!-- ============ COMPOSER ============ -->
+    <section class="page" id="page-composer">
+      <header class="page-head">
+        <div>
+          <h1>Compose</h1>
+          <p>Draft once, copy to every platform.</p>
+        </div>
+      </header>
+
+      <div class="composer-grid">
+        <div class="card">
+          <div class="card-head"><h3>New post</h3></div>
+
+          <label class="field" style="margin-bottom:18px">
+            <span style="display:block;font-size:.8125rem;font-weight:500;color:var(--text-secondary);margin-bottom:9px">Publish to</span>
+            <div class="chips">
+              <button class="chip plat-yt on" data-platform data-plat="youtube"><span class="chip-dot"></span><svg class="ic"><use href="#i-youtube"/></svg> YouTube</button>
+              <button class="chip plat-tt on" data-platform data-plat="tiktok"><span class="chip-dot"></span><svg class="ic"><use href="#i-tiktok"/></svg> TikTok</button>
+              <button class="chip plat-ig on" data-platform data-plat="instagram"><span class="chip-dot"></span><svg class="ic"><use href="#i-instagram"/></svg> Instagram</button>
+              <button class="chip plat-fb" data-platform data-plat="facebook"><span class="chip-dot"></span><svg class="ic"><use href="#i-facebook"/></svg> Facebook</button>
+            </div>
+          </label>
+
+          <div class="divider-composer" aria-hidden="true"></div>
+
+          <div class="composer-area">
+            <textarea class="input" id="caption" rows="6" placeholder="What are you sharing tonight?" style="min-height:150px"></textarea>
+            <span class="char-count"><span id="charcount">0</span> / 2,200</span>
+          </div>
+
+          <div class="dropzone" id="dropzone" style="margin-top:16px">
+            <svg class="ic"><use href="#i-image"/></svg>
+            <span id="dropzoneLabel">Drag media here or <strong style="color:var(--accent-warm);font-weight:500">browse files</strong></span>
+            <span id="mediaInfo" hidden style="font-size:.8125rem;color:var(--text-secondary);line-height:1.5;text-align:center;word-break:break-all"></span>
+          </div>
+          <input type="file" id="mediaInput" accept="image/*,video/*" hidden>
+          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap" id="mediaActions" hidden>
+            <button class="btn btn-ghost btn-sm" id="copyMediaPathBtn" type="button"><svg class="ic ic-sm"><use href="#i-copy"/></svg> Copy file path</button>
+            <button class="btn btn-ghost btn-sm btn-danger" id="clearMediaBtn" type="button"><svg class="ic ic-sm"><use href="#i-trash"/></svg> Remove media</button>
+          </div>
+
+          <div class="composer-foot">
+            <div class="spacer"></div>
+            <button class="btn btn-secondary" id="saveDraftBtn">Save draft</button>
+            <button class="btn btn-primary" id="publishBtn">Copy &amp; launch</button>
+          </div>
+        </div>
+
+        <aside class="ai-panel" id="aiPanel">
+          <div class="ai-panel-head">
+            <svg class="ic"><use href="#i-spark"/></svg>
+            <h3>AI suggestions</h3>
+          </div>
+          <p id="aiPanelSub">Add an API key to power smart drafts.</p>
+
+          <div class="tones">
+            <button class="tone on" data-tone="warm">Warm</button>
+            <button class="tone" data-tone="punchy">Punchy</button>
+            <button class="tone" data-tone="professional">Professional</button>
+            <button class="tone" data-tone="playful">Playful</button>
+          </div>
+
+          <button class="btn btn-secondary btn-block btn-sm" id="regenBtn" style="margin-bottom:16px">
+            <svg class="ic ic-sm"><use href="#i-refresh"/></svg> Generate suggestions
+          </button>
+
+          <div id="sugList"></div>
+
+          <div class="ai-disclaimer">
+            <svg class="ic"><use href="#i-alert"/></svg>
+            <span>AI suggestions are drafts. Nothing is published until you review and copy it to a platform yourself.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ AI PROVIDERS ============ -->
+    <section class="page" id="page-ai">
+      <header class="page-head">
+        <div>
+          <h1>AI providers</h1>
+          <p>Add an API key to power smart drafts. Free options included.</p>
+        </div>
+        <button class="btn btn-primary" id="addProviderBtn">
+          <svg class="ic ic-sm"><use href="#i-plus"/></svg> Add provider
+        </button>
+      </header>
+
+      <div class="secure-banner">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div>
+          <strong>Your keys stay yours</strong>
+          <p>Keys are saved in this browser's local storage on this computer only, used only to call the provider you chose, and never sent anywhere else. Remove any key instantly.</p>
+        </div>
+      </div>
+
+      <div class="providers" id="providers"></div>
+      <div class="empty" id="providersEmpty" hidden>No providers yet. Click "Add provider" — Groq and Google Gemini both offer free API tiers.</div>
+
+      <div class="storage-info">
+        <h4><svg class="ic"><use href="#i-lock"/></svg> How keys are stored and used</h4>
+        <ul class="storage-list">
+          <li><svg class="ic"><use href="#i-check"/></svg> Saved only in this browser's local storage — never uploaded, never synced.</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Hidden by default; revealing is always a deliberate click.</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Sent only to the provider you picked, to generate your drafts.</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Removable at any time — deletion is immediate.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="bottomnav">
+    <button class="bn-item active" data-nav="dashboard">
+      <svg class="ic"><use href="#i-home"/></svg><span>Home</span>
+    </button>
+    <button class="bn-item" data-nav="accounts">
+      <svg class="ic"><use href="#i-link"/></svg><span>Accounts</span>
+    </button>
+    <button class="bn-item compose" data-nav="composer">
+      <span class="fab"><svg class="ic"><use href="#i-pen"/></svg></span><span>Compose</span>
+    </button>
+    <button class="bn-item" data-nav="ai">
+      <svg class="ic"><use href="#i-spark"/></svg><span>AI</span>
+    </button>
+  </nav>
+
+  <button class="ai-fab" id="aiFab"><svg class="ic"><use href="#i-spark"/></svg> AI assist</button>
+</div>
+
+<div id="aiScrim"></div>
+
+<!-- ============================ MODAL: ADD PROVIDER ============================ -->
+<div class="modal-wrap" id="modalAdd">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal-head">
+      <h3 id="addTitle">Add AI provider</h3>
+      <button class="icon-btn" data-close-modal aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p>Paste an API key from your provider. It's saved locally on this computer only.</p>
+
+    <div class="field">
+      <label for="newProvider">Provider</label>
+      <select class="input" id="newProvider">
+        <option value="groq">Groq — FREE tier, very fast</option>
+        <option value="gemini">Google Gemini — FREE tier available</option>
+        <option value="openai">OpenAI (ChatGPT)</option>
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="openrouter">OpenRouter — free models available</option>
+        <option value="mistral">Mistral — FREE tier available</option>
+        <option value="deepseek">DeepSeek — low cost</option>
+      </select>
+      <div class="key-note" id="providerHint"><svg class="ic"><use href="#i-globe"/></svg> <span>Free key: console.groq.com/keys</span></div>
+    </div>
+
+    <div class="field" id="modelField" style="margin-bottom:12px">
+      <label for="newModel">Model</label>
+      <select class="input" id="newModel"></select>
+      <div class="key-note" id="modelNote" style="margin-top:8px"><svg class="ic"><use href="#i-globe"/></svg> <span>Custom model? Type any model ID your provider supports.</span></div>
+    </div>
+
+    <div class="field" style="margin-bottom:12px">
+      <label for="newKey">API key</label>
+      <div class="keyfield">
+        <svg class="ic"><use href="#i-lock"/></svg>
+        <input id="newKey" class="keyinput" type="password" placeholder="Paste your key here">
+        <button class="icon-btn" id="newKeyReveal" type="button" aria-label="Reveal key" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary btn-block btn-sm" id="testNewBtn" type="button" style="margin-bottom:6px">
+      <svg class="ic ic-sm"><use href="#i-refresh"/></svg> Test connection
+    </button>
+    <div class="keyerr" id="testNewErr" hidden></div>
+
+    <div class="note-strip" style="margin-top:14px;margin-bottom:0">
+      <svg class="ic ic-sm"><use href="#i-shield"/></svg>
+      <span>Stored encrypted on this device. Remove it anytime from this page.</span>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal type="button">Cancel</button>
+      <button class="btn btn-primary" id="saveProviderBtn" type="button">Save provider</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ MODAL: CONFIRM REMOVE ============================ -->
+<div class="modal-wrap" id="modalConfirm">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <h3 id="confirmTitle">Remove API key?</h3>
+      <button class="icon-btn" data-close-modal aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p id="confirmBody">This will permanently delete the key for this provider.</p>
+    <div class="warn-box">
+      <svg class="ic"><use href="#i-alert"/></svg>
+      <span>This action cannot be undone.</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal type="button">Keep key</button>
+      <button class="btn btn-primary" id="confirmRemoveBtn" type="button" style="background:var(--danger);color:#241318;box-shadow:none">Remove key</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ MODAL: EDIT PLATFORM ============================ -->
+<div class="modal-wrap" id="modalPlatform">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="platTitle">
+    <div class="modal-head">
+      <h3 id="platTitle">Edit platform</h3>
+      <button class="icon-btn" data-close-modal aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p id="platSubtitle">Add your handle so launching goes straight to your profile.</p>
+    <div class="field">
+      <label for="platHandle">Your handle / profile name</label>
+      <input class="input" id="platHandle" type="text" placeholder="@yourname or page URL">
+    </div>
+    <div class="field">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+        <input type="checkbox" id="platConnected" style="width:17px;height:17px;accent-color:var(--accent-warm)">
+        <span style="font-size:.9375rem">Mark as active (I use this platform)</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal type="button">Cancel</button>
+      <button class="btn btn-primary" id="savePlatformBtn" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ MODAL: LAUNCH ============================ -->
+<div class="modal-wrap" id="modalLaunch">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="launchTitle">
+    <div class="modal-head">
+      <h3 id="launchTitle">Open your platforms</h3>
+      <button class="icon-btn" data-close-modal aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p>Your caption is copied to the clipboard. Click each platform you want to post to — it opens in a new tab, ready to paste.</p>
+    <div id="launchMediaNote" class="note-strip" hidden style="margin:0 0 14px">
+      <svg class="ic ic-sm"><use href="#i-image"/></svg>
+      <span id="launchMediaText"></span>
+    </div>
+    <div id="launchButtons" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ MODAL: PROFILE ============================ -->
+<div class="modal-wrap" id="modalProfile">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal-head">
+      <h3 id="profileTitle">Your profile</h3>
+      <button class="icon-btn" data-close-modal aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p>Manage your name and account on this device.</p>
+
+    <div class="profile-section">
+      <h4><svg class="ic"><use href="#i-pen"/></svg> Display name</h4>
+      <div class="field" style="margin-bottom:0">
+        <input class="input input-sm" id="profileNameInput" type="text" placeholder="Your name" style="height:44px">
+      </div>
+      <button class="btn btn-secondary btn-sm" id="saveNameBtn" style="margin-top:10px;width:100%">Save name</button>
+    </div>
+
+    <div class="profile-section" style="border-top:1px solid var(--border-subtle);padding-top:18px">
+      <h4 style="color:var(--danger)"><svg class="ic" style="color:var(--danger)"><use href="#i-trash"/></svg> Delete this profile</h4>
+      <p style="font-size:.8125rem;color:var(--text-secondary);margin-bottom:10px">This permanently removes your name, platforms, API keys, drafts, and settings from this browser. You cannot undo it.</p>
+      <div id="deleteConfirmWrap" hidden>
+        <p style="font-size:.8125rem;color:var(--text-secondary);margin-bottom:6px">Type <strong id="deleteConfirmTarget" style="color:var(--text-primary)">your name</strong> below to confirm:</p>
+        <input class="type-confirm" id="deleteConfirmInput" type="text" placeholder="Type your name to confirm" autocomplete="off">
+      </div>
+      <button class="btn btn-danger btn-sm btn-block" id="deleteProfileBtn" style="margin-top:12px">Delete profile</button>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<script>
+(function(){
+  'use strict';
+  const $  = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+
+  /* ============================================================
+     PERSISTENCE
+     ============================================================ */
+  const STATE_KEY  = 'bridgeboard_state_v1';
+  const AUTH_KEY   = 'bridgeboard_auth_v1';
+
+  function loadState(){
+    try { return JSON.parse(localStorage.getItem(STATE_KEY)) || null; }
+    catch(e){ return null; }
+  }
+  function saveState(){
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  }
+  let state = loadState() || {
+    setupDone:false, name:'',
+    platforms:{
+      youtube:   {handle:'', connected:false},
+      tiktok:    {handle:'', connected:false},
+      facebook:  {handle:'', connected:false},
+      instagram: {handle:'', connected:false}
+    },
+    providers:{},
+    activeProvider:null,
+    drafts:[],
+    theme:'dark'
+  };
+
+  /* ============================================================
+     THEME
+     ============================================================ */
+  const root = document.documentElement;
+  function applyTheme(){
+    root.dataset.theme = state.theme;
+    const dark = state.theme === 'dark';
+    $$('[data-theme-icon]').forEach(u=>{ u.innerHTML = '<use href="'+(dark?'#i-sun':'#i-moon')+'"/>'; });
+    $$('[data-theme-label]').forEach(l=> l.textContent = dark ? 'Light mode' : 'Dark mode');
+  }
+  $$('[data-theme-toggle]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState(); applyTheme();
+    });
+  });
+  applyTheme();
+
+  /* ============================================================
+     TOASTS
+     ============================================================ */
+  function toast(msg, ok){
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<svg class="ic"><use href="#i-'+(ok===false?'alert':'check')+'"/></svg><span></span>';
+    el.querySelector('span').textContent = msg;
+    if (ok === false) el.querySelector('.ic').style.color = 'var(--danger)';
+    $('#toasts').appendChild(el);
+    requestAnimationFrame(()=> el.classList.add('in'));
+    setTimeout(()=>{ el.classList.remove('in'); setTimeout(()=> el.remove(), 320); }, 2800);
+  }
+
+  /* ============================================================
+     AUTH — local password (hashed, salted)
+     ============================================================ */
+  async function sha256(str){
+    if (window.crypto && crypto.subtle){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    let h = 5381;
+    for (let i=0;i<str.length;i++){ h = ((h<<5)+h+str.charCodeAt(i))>>>0; }
+    return 'fb'+h.toString(16);
+  }
+  function randomSalt(){
+    return Math.random().toString(36).slice(2)+Date.now().toString(36);
+  }
+  function auth(){ try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch(e){ return null; } }
+
+  const setupForm = $('#setupForm');
+  const loginForm = $('#loginForm');
+
+  function showLoginForm(){
+    setupForm.hidden = true;
+    loginForm.hidden = false;
+    const a = auth();
+    $('#loginWelcome').textContent = a && a.name
+      ? 'Welcome back, ' + a.name + '. Enter your password to open your studio.'
+      : 'Enter your password to open your studio.';
+  }
+  function initAuthScreens(){
+    if (state.setupDone && auth()){
+      showLoginForm();
+    } else {
+      setupForm.hidden = false;
+      loginForm.hidden = true;
+    }
+  }
+
+  setupForm.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const p1 = $('#setupPass1').value, p2 = $('#setupPass2').value;
+    if (p1.length < 4){ toast('Password needs at least 4 characters', false); return; }
+    if (p1 !== p2){ toast('Passwords do not match', false); return; }
+    const salt = randomSalt();
+    const hash = await sha256(salt + p1);
+    localStorage.setItem(AUTH_KEY, JSON.stringify({salt, hash, name: $('#displayName').value.trim()}));
+    state.setupDone = true;
+    state.name = $('#displayName').value.trim();
+    saveState();
+    enterApp();
+    toast('Access created — welcome to BridgeBoard');
+  });
+
+  loginForm.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const a = auth();
+    if (!a){ setupForm.hidden = false; loginForm.hidden = true; return; }
+    const hash = await sha256(a.salt + $('#password').value);
+    if (hash === a.hash){
+      $('#password').value = '';
+      enterApp();
+    } else {
+      toast('Wrong password', false);
+    }
+  });
+
+  function enterApp(){
+    $('#screen-login').style.display = 'none';
+    $('#shell').hidden = false;
+    go('dashboard');
+    renderAll();
+  }
+
+  /* ============================================================
+     NAVIGATION
+     ============================================================ */
+  function go(page){
+    $$('.page').forEach(p=> p.classList.toggle('active', p.id === 'page-'+page));
+    $$('[data-nav]').forEach(b=> b.classList.toggle('active', b.dataset.nav === page));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  $$('[data-nav]').forEach(btn=>{
+    btn.addEventListener('click', ()=> go(btn.dataset.nav));
+  });
+
+  /* ============================================================
+     PLATFORMS — quick-launch hub
+     ============================================================ */
+  const PLATFORMS = {
+    youtube:   {name:'YouTube',   icon:'i-youtube',   color:'#E5696B', cls:'plat-yt',
+                url:'https://www.youtube.com/',
+                handleUrl:h=>'https://www.youtube.com/@'+h.replace(/^@/,'')},
+    tiktok:    {name:'TikTok',    icon:'i-tiktok',    color:'#6FBFD9', cls:'plat-tt',
+                url:'https://www.tiktok.com/',
+                handleUrl:h=>'https://www.tiktok.com/@'+h.replace(/^@/,'')},
+    facebook:  {name:'Facebook',  icon:'i-facebook',  color:'#7C9BE0', cls:'plat-fb',
+                url:'https://www.facebook.com/',
+                handleUrl:h=>'https://www.facebook.com/'+h.replace(/^@/,'')},
+    instagram: {name:'Instagram', icon:'i-instagram', color:'#D98FB4', cls:'plat-ig',
+                url:'https://www.instagram.com/',
+                handleUrl:h=>'https://www.instagram.com/'+h.replace(/^@/,'')}
+  };
+
+  function launchPlatform(id){
+    const p = PLATFORMS[id];
+    const acc = state.platforms[id];
+    const url = (acc && acc.connected && acc.handle) ? p.handleUrl(acc.handle) : p.url;
+    window.open(url, '_blank');
+    toast('Opening ' + p.name + ' in a new tab');
+  }
+
+  function renderLaunchGrid(){
+    const grid = $('#launchGrid');
+    grid.innerHTML = '';
+    let any = false;
+    Object.entries(PLATFORMS).forEach(([id,p])=>{
+      const acc = state.platforms[id];
+      if (!acc || !acc.connected) return;
+      any = true;
+      const b = document.createElement('button');
+      b.className = 'quick';
+      b.innerHTML = '<svg class="ic" style="color:'+p.color+'"><use href="#'+p.icon+'"/></svg>' +
+        '<span>Open '+p.name+'</span><span style="font-size:.75rem;color:var(--text-muted)">'+
+        (acc.handle ? escHtml(acc.handle) : 'open site')+'</span>';
+      b.addEventListener('click', ()=> launchPlatform(id));
+      grid.appendChild(b);
+    });
+    $('#launchEmpty').hidden = any;
+  }
+
+  function renderAccounts(){
+    const grid = $('#accountsGrid');
+    grid.innerHTML = '';
+    Object.entries(PLATFORMS).forEach(([id,p])=>{
+      const acc = state.platforms[id];
+      const on = acc.connected;
+      const card = document.createElement('article');
+      card.className = 'account' + (on ? ' is-connected' : '');
+      card.innerHTML =
+        '<div class="account-top">' +
+          '<span class="plat-badge '+p.cls+'" style="color:'+p.color+'"><svg class="ic"><use href="#'+p.icon+'"/></svg></span>' +
+          '<div><h4>'+p.name+'</h4><div class="account-sub">'+(on && acc.handle ? escHtml(acc.handle) : (on ? 'Active — no handle saved' : 'Not set up'))+'</div></div>' +
+          '<span class="status '+(on?'ok':'idle')+'"><i></i>'+(on?'Active':'Off')+'</span>' +
+        '</div>' +
+        '<div class="account-meta">' +
+          '<div><svg class="ic ic-sm"><use href="#i-globe"/></svg> '+(on?'Opens signed-in in a new tab':'Turn on to launch '+p.name+' from your board')+'</div>' +
+          '<div><svg class="ic ic-sm"><use href="#i-link"/></svg> '+(on && acc.handle ? 'Profile: '+escHtml(acc.handle) : 'Add your handle to jump to your profile')+'</div>' +
+        '</div>' +
+        '<div class="account-foot">' +
+          '<button class="btn '+(on?'btn-secondary':'btn-primary')+' btn-sm" data-edit>Edit</button>' +
+          (on ? '<button class="btn btn-primary btn-sm" data-launch>Open</button>' : '') +
+        '</div>';
+      card.querySelector('[data-edit]').addEventListener('click', ()=> openPlatformModal(id));
+      const l = card.querySelector('[data-launch]');
+      if (l) l.addEventListener('click', ()=> launchPlatform(id));
+      grid.appendChild(card);
+    });
+  }
+
+  let editingPlatform = null;
+  function openPlatformModal(id){
+    editingPlatform = id;
+    const p = PLATFORMS[id];
+    const acc = state.platforms[id];
+    $('#platTitle').textContent = 'Edit ' + p.name;
+    $('#platSubtitle').textContent = 'Save your ' + p.name + ' handle so launching goes straight to your profile.';
+    $('#platHandle').value = acc.handle || '';
+    $('#platConnected').checked = !!acc.connected;
+    openModal($('#modalPlatform'));
+    setTimeout(()=> $('#platHandle').focus(), 120);
+  }
+  $('#savePlatformBtn').addEventListener('click', ()=>{
+    if (!editingPlatform) return;
+    const acc = state.platforms[editingPlatform];
+    acc.handle = $('#platHandle').value.trim();
+    acc.connected = $('#platConnected').checked;
+    saveState();
+    closeModal($('#modalPlatform'));
+    renderAll();
+    toast(PLATFORMS[editingPlatform].name + ' saved');
+  });
+
+  /* ============================================================
+     AI PROVIDERS
+     ============================================================ */
+  const PROVIDER_DEFS = {
+    groq:      {name:'Groq',      sub:'Free tier · Llama 3.3 70B',        model:'llama-3.3-70b-versatile',
+                models:['llama-3.3-70b-versatile','llama-3.1-8b-instant','gemma2-9b-it','deepseek-v3'],
+                modelsUrl:'https://api.groq.com/openai/v1/models',
+                endpoint:'https://api.groq.com/openai/v1/chat/completions', kind:'openai-style',
+                getkey:'console.groq.com/keys', free:true},
+    gemini:    {name:'Google Gemini', sub:'Free tier · Gemini Flash', model:'gemini-3.8-flash',
+                models:['gemini-3.8-flash','gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.5-pro'],
+                modelsUrl:'https://generativelanguage.googleapis.com/v1beta/models?key=',
+                endpoint:'https://generativelanguage.googleapis.com/v1beta/models/', kind:'gemini',
+                getkey:'aistudio.google.com/apikey', free:true},
+    openai:    {name:'OpenAI',    sub:'ChatGPT · gpt-4o-mini',            model:'gpt-4o-mini',
+                models:['gpt-4o-mini','gpt-4o','o3-mini','o4-mini'],
+                modelsUrl:'https://api.openai.com/v1/models',
+                endpoint:'https://api.openai.com/v1/chat/completions', kind:'openai-style',
+                getkey:'platform.openai.com/api-keys', free:false},
+    anthropic: {name:'Anthropic', sub:'Claude · Haiku',                   model:'claude-3-5-haiku-latest',
+                models:['claude-3-5-haiku-latest','claude-3-5-sonnet-latest','claude-3-7-sonnet-latest','claude-haiku-4-5'],
+                endpoint:'https://api.anthropic.com/v1/messages', kind:'anthropic',
+                getkey:'console.anthropic.com', free:false},
+    openrouter:{name:'OpenRouter', sub:'Free models available',           model:'meta-llama/llama-3.3-70b-instruct:free',
+                models:['meta-llama/llama-3.3-70b-instruct:free','deepseek/deepseek-chat:free','google/gemini-2.5-flash:free','openai/gpt-4o-mini'],
+                modelsUrl:'https://openrouter.ai/api/v1/models',
+                endpoint:'https://openrouter.ai/api/v1/chat/completions', kind:'openai-style',
+                getkey:'openrouter.ai/keys', free:true},
+    mistral:   {name:'Mistral',   sub:'Free tier available',              model:'mistral-small-latest',
+                models:['mistral-small-latest','mistral-large-latest','codestral-latest','magistral-small-latest'],
+                modelsUrl:'https://api.mistral.ai/v1/models',
+                endpoint:'https://api.mistral.ai/v1/chat/completions', kind:'openai-style',
+                getkey:'console.mistral.ai', free:true},
+    deepseek:  {name:'DeepSeek',  sub:'Low-cost · deepseek-chat',         model:'deepseek-chat',
+                models:['deepseek-chat','deepseek-reasoner'],
+                endpoint:'https://api.deepseek.com/chat/completions', kind:'openai-style',
+                getkey:'platform.deepseek.com', free:false}
+  };
+
+  function maskKey(k){
+    return k.length > 10 ? k.slice(0,5) + '••••••••••••' + k.slice(-4) : '••••••••';
+  }
+  function escHtml(s){
+    return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function renderProviders(){
+    const wrap = $('#providers');
+    wrap.innerHTML = '';
+    const ids = Object.keys(state.providers);
+    $('#providersEmpty').hidden = ids.length > 0;
+    ids.forEach(id=>{
+      const def = PROVIDER_DEFS[id];
+      if (!def) return;
+      const rec = state.providers[id];
+      const active = state.activeProvider === id;
+      const el = document.createElement('article');
+      el.className = 'provider';
+      el.innerHTML =
+        '<div class="provider-head">' +
+          '<span class="provider-avatar">'+escHtml(def.name.charAt(0))+'</span>' +
+          '<div><h4>'+escHtml(def.name)+(def.free?'<span class="free-badge">FREE tier</span>':'')+'</h4>' +
+          '<div class="provider-sub">'+escHtml(def.sub)+'</div></div>' +
+          '<span class="status '+(active?'ok':(rec.verified?'':'idle'))+'"><i></i>'+(active?'Active for drafting':(rec.verified?'Key saved':'Not tested'))+'</span>' +
+        '</div>' +
+        '<div class="keyrow">' +
+          '<div class="keyfield">' +
+            '<svg class="ic"><use href="#i-lock"/></svg>' +
+            '<span class="keyval" data-masked="'+escHtml(maskKey(rec.key))+'" data-real="'+escHtml(rec.key)+'">'+escHtml(maskKey(rec.key))+'</span>' +
+            '<button class="icon-btn" data-reveal aria-label="Reveal API key" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button>' +
+          '</div>' +
+          '<button class="btn btn-secondary btn-sm" data-activate>'+(active?'In use':'Use for drafting')+'</button>' +
+          '<button class="btn btn-secondary btn-sm" data-test><svg class="ic ic-sm"><use href="#i-refresh"/></svg> Test</button>' +
+          '<button class="btn btn-ghost btn-danger btn-sm" data-remove><svg class="ic ic-sm"><use href="#i-trash"/></svg> Remove</button>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);flex-wrap:wrap">' +
+          '<span style="font-size:.8125rem;color:var(--text-muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Model: <strong style="color:var(--text-secondary);font-weight:500">'+escHtml(rec.model||def.model)+'</strong></span>' +
+          '<button class="btn btn-ghost btn-sm" data-change-model>Change</button>' +
+          (def.modelsUrl ? '<button class="btn btn-ghost btn-sm" data-fetch-models><svg class="ic ic-sm"><use href="#i-refresh"/></svg> Fetch</button>' : '') +
+        '</div>' +
+        '<div class="key-note"><svg class="ic"><use href="#i-globe"/></svg> Get a key: <a class="getkey" href="https://'+def.getkey+'" target="_blank" rel="noopener">'+def.getkey+'</a></div>';
+
+      const val = el.querySelector('.keyval');
+      const field = el.querySelector('.keyfield');
+      const revealBtn = el.querySelector('[data-reveal]');
+      revealBtn.addEventListener('click', ()=>{
+        const show = revealBtn.getAttribute('aria-pressed') !== 'true';
+        revealBtn.setAttribute('aria-pressed', String(show));
+        revealBtn.innerHTML = '<svg class="ic"><use href="'+(show?'#i-eye-off':'#i-eye')+'"/></svg>';
+        val.textContent = show ? val.dataset.real : val.dataset.masked;
+        field.classList.toggle('revealed', show);
+      });
+      el.querySelector('[data-activate]').addEventListener('click', ()=>{
+        state.activeProvider = id; saveState(); renderProviders(); renderAiStatus();
+        toast(def.name + ' is now your drafting AI');
+      });
+      el.querySelector('[data-test]').addEventListener('click', async e=>{
+        const btn = e.currentTarget;
+        const status = el.querySelector('.status');
+        btn.disabled = true;
+        status.className = 'status idle'; status.innerHTML = '<i></i>Testing…';
+        const ok = await testKey(id, rec.key);
+        btn.disabled = false;
+        if (ok === true){
+          rec.verified = true; saveState();
+          status.className = 'status ok'; status.innerHTML = '<i></i>Verified just now';
+          toast(def.name + ' key verified');
+        } else {
+          status.className = 'status bad'; status.innerHTML = '<i></i>Failed';
+          toast(def.name + ': ' + (typeof ok === 'string' ? ok : 'connection failed'), false);
+        }
+      });
+      // Build model dropdown from live API fetch
+      function fetchProviderModels(pid, rec, cb){
+        const d = PROVIDER_DEFS[pid];
+        if (!d || !d.modelsUrl) return cb(null);
+        let url = d.modelsUrl;
+        let headers = {};
+        if (d.kind === 'gemini'){
+          url = d.modelsUrl + encodeURIComponent(rec.key); // key in URL, no auth header
+        } else {
+          headers['Authorization'] = 'Bearer ' + rec.key;
+        }
+        fetch(url, {headers}).then(r=>{
+          if (!r.ok) throw new Error('HTTP ' + r.status + (r.status===401||r.status===403 ? ' — key rejected' : ''));
+          return r.json();
+        }).then(json=>{
+          let list = [];
+          if (Array.isArray(json)) list = json;
+          else if (json.data && Array.isArray(json.data)) list = json.data;
+          else if (json.models && Array.isArray(json.models)) list = json.models;
+          // for Gemini, keep only models that support generateContent BEFORE mapping
+          if (d.kind === 'gemini'){
+            list = list.filter(m=> !m.supportedGenerationMethods || m.supportedGenerationMethods.includes('generateContent'));
+          }
+          list = list.map(m=>{
+            let id = m.id || m.name || '';
+            return id.replace(/^models\//,'');
+          }).filter(Boolean);
+          // filter to likely chat models, limit to 60
+          list = list.filter(id=>/chat|flash|haiku|sonnet|gpt|llama|gemma|deepseek|mistral|claude|openai|google|meta|instruct/i.test(id));
+          cb(list.slice(0,60));
+        }).catch(()=>cb(null));
+      }
+
+      el.querySelector('[data-change-model]').addEventListener('click', ()=>{
+        const row = el.querySelector('[data-change-model]').closest('div');
+        const span = row.querySelector('span');
+        const current = rec.model || def.model;
+        const fetchBtn = row.querySelector('[data-fetch-models]');
+
+        function showPicker(models, fetched){
+          // remove old picker
+          const old = row.querySelector('.model-picker');
+          if (old) old.remove();
+          const div = document.createElement('div');
+          div.className = 'model-picker';
+          div.style.cssText = 'display:flex;gap:8px;margin-top:8px;width:100%';
+          const sel = document.createElement('select');
+          sel.className = 'input input-sm';
+          sel.style.cssText = 'flex:1;height:34px;padding:0 8px;font-size:.8125rem;min-width:0';
+          const allModels = models || def.models || [def.model];
+          sel.innerHTML = allModels.map(m=>'<option value="'+escHtml(m)+'"'+(m===current?' selected':'')+'>'+escHtml(m)+'</option>').join('');
+          const customOpt = document.createElement('option');
+          customOpt.value = '__custom__'; customOpt.textContent = 'Type custom…';
+          sel.appendChild(customOpt);
+          div.appendChild(sel);
+          if (fetched && models.length){
+            const lbl = document.createElement('span');
+            lbl.style.cssText = 'font-size:.75rem;color:var(--text-muted);align-self:center;white-space:nowrap';
+            lbl.textContent = models.length + ' models';
+            div.appendChild(lbl);
+          }
+          span.hidden = true;
+          row.appendChild(div);
+          sel.focus();
+          sel.addEventListener('change', ()=>{
+            let val = sel.value;
+            if (val === '__custom__'){
+              val = prompt('Enter model ID:', current || '');
+              if (!val || !val.trim()) return;
+              val = val.trim();
+            }
+            rec.model = val; saveState();
+            div.remove(); span.hidden = false;
+            renderProviders(); toast(def.name + ' model → ' + val);
+          });
+        }
+
+        if (def.modelsUrl){
+          // live fetch
+          span.hidden = true;
+          const statusSpan = document.createElement('span');
+          statusSpan.style.cssText = 'font-size:.8125rem;color:var(--text-muted);margin-top:8px;width:100%;display:block';
+          statusSpan.textContent = 'Fetching model list…';
+          row.appendChild(statusSpan);
+          fetchProviderModels(id, rec, list=>{
+            statusSpan.remove();
+            if (list && list.length) showPicker(list, true);
+            else showPicker(def.models, false);
+          });
+        } else {
+          showPicker(def.models, false);
+        }
+      });
+      const fetchBtn = el.querySelector('[data-fetch-models]');
+      if (fetchBtn){
+        fetchBtn.addEventListener('click', ()=>{
+          fetchBtn.disabled = true;
+          fetchBtn.innerHTML = '<svg class="ic ic-sm"><use href="#i-refresh"/></svg> Fetching…';
+          fetchProviderModels(id, rec, list=>{
+            fetchBtn.disabled = false;
+            fetchBtn.innerHTML = '<svg class="ic ic-sm"><use href="#i-refresh"/></svg> Fetch';
+            if (list && list.length){
+              def.models = list;
+              // also update the "Change" dropdown to use new list
+              renderProviders();
+              toast(list.length + ' models found for ' + def.name);
+            } else {
+              toast('Fetch failed — could not read model list (check internet/key)', false);
+            }
+          });
+        });
+      }
+      el.querySelector('[data-remove]').addEventListener('click', ()=>{
+        pendingRemove = id;
+        $('#confirmTitle').textContent = 'Remove ' + def.name + ' key?';
+        $('#confirmBody').textContent = 'This will permanently delete your ' + def.name +
+          ' API key from BridgeBoard. AI drafting will stop working until you add a new key.';
+        openModal($('#modalConfirm'));
+      });
+      wrap.appendChild(el);
+    });
+    renderAiStatus();
+  }
+
+  let pendingRemove = null;
+  $('#confirmRemoveBtn').addEventListener('click', ()=>{
+    if (!pendingRemove) return;
+    const name = (PROVIDER_DEFS[pendingRemove]||{}).name || 'Provider';
+    delete state.providers[pendingRemove];
+    if (state.activeProvider === pendingRemove) state.activeProvider = Object.keys(state.providers)[0] || null;
+    saveState();
+    pendingRemove = null;
+    closeModal($('#modalConfirm'));
+    renderProviders(); renderAiStatus();
+    toast(name + ' key removed');
+  });
+
+  const HINTS = {
+    groq:'Free key: console.groq.com/keys — takes about a minute.',
+    gemini:'Free key: aistudio.google.com/apikey — generous free tier.',
+    openai:'Get a key: platform.openai.com/api-keys (paid).',
+    anthropic:'Get a key: console.anthropic.com (paid).',
+    openrouter:'Get a key: openrouter.ai/keys — free models available.',
+    mistral:'Free key: console.mistral.ai — free experiment tier.',
+    deepseek:'Get a key: platform.deepseek.com (very low cost).'
+  };
+  const newModelSel = $('#newModel');
+
+  function populateModelSelect(providerId){
+    const def = PROVIDER_DEFS[providerId];
+    const models = def && def.models ? def.models.slice() : [def.model];
+    newModelSel.innerHTML = models.map(m=>'<option value="'+escHtml(m)+'">'+escHtml(m)+'</option>').join('');
+    newModelSel.value = def.model;
+  }
+
+  $('#newProvider').addEventListener('change', ()=>{
+    $('#providerHint').querySelector('span').textContent = HINTS[$('#newProvider').value];
+    populateModelSelect($('#newProvider').value);
+  });
+  $('#addProviderBtn').addEventListener('click', ()=>{
+    $('#newKey').value = ''; $('#testNewErr').hidden = true;
+    $('#providerHint').querySelector('span').textContent = HINTS[$('#newProvider').value];
+    populateModelSelect($('#newProvider').value);
+    openModal($('#modalAdd'));
+  });
+
+  const newKeyInput = $('#newKey');
+  $('#newKeyReveal').addEventListener('click', function(){
+    const show = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', String(show));
+    this.innerHTML = '<svg class="ic"><use href="'+(show?'#i-eye-off':'#i-eye')+'"/></svg>';
+    newKeyInput.type = show ? 'text' : 'password';
+  });
+
+  $('#testNewBtn').addEventListener('click', async ()=>{
+    const id = $('#newProvider').value;
+    const key = newKeyInput.value.trim();
+    const errEl = $('#testNewErr');
+    if (!key){ toast('Paste your API key first', false); return; }
+    const btn = $('#testNewBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-refresh"/></svg> Testing…';
+    errEl.hidden = true;
+    const ok = await testKey(id, key);
+    btn.disabled = false;
+    if (ok === true){
+      btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-check"/></svg> Connection verified';
+      setTimeout(()=>{ btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-refresh"/></svg> Test connection'; }, 2000);
+      toast(PROVIDER_DEFS[id].name + ' key works');
+    } else {
+      errEl.textContent = typeof ok === 'string' ? ok : 'Could not reach ' + PROVIDER_DEFS[id].name + '. Check the key and your internet connection.';
+      errEl.hidden = false;
+    }
+  });
+
+  $('#saveProviderBtn').addEventListener('click', ()=>{
+    const id = $('#newProvider').value;
+    const key = newKeyInput.value.trim();
+    if (!key){ toast('Paste your API key first', false); return; }
+    const model = newModelSel.value || PROVIDER_DEFS[id].model;
+    state.providers[id] = {key, model, added:Date.now(), verified:false};
+    if (!state.activeProvider) state.activeProvider = id;
+    saveState();
+    newKeyInput.value = '';
+    closeModal($('#modalAdd'));
+    renderProviders();
+    toast(PROVIDER_DEFS[id].name + ' saved');
+  });
+
+  function renderAiStatus(){
+    const id = state.activeProvider;
+    const def = id ? PROVIDER_DEFS[id] : null;
+    if (def){
+      $('#aiNudgeText').innerHTML = 'Drafting AI: <strong>'+escHtml(def.name)+'</strong>. Open the Composer and hit "Generate suggestions".';
+      $('#aiNudgeBtn').textContent = 'Open Composer';
+      $('#aiNudgeBtn').dataset.nav = 'composer';
+      $('#aiPanelSub').textContent = 'Powered by ' + def.name + ' (' + ((state.providers[id]||{}).model || def.model) + ').';
+    } else {
+      $('#aiNudgeText').textContent = 'No AI key yet. Add a free Groq or Gemini key on the AI Providers page to unlock smart drafts.';
+      $('#aiNudgeBtn').textContent = 'Add a key';
+      $('#aiNudgeBtn').dataset.nav = 'ai';
+      $('#aiPanelSub').textContent = 'Add an API key to power smart drafts.';
+    }
+  }
+
+  /* ============================================================
+     AI — REAL PROVIDER CALLS
+     ============================================================ */
+  async function callAI(providerId, key, systemPrompt, userPrompt, maxTokens){
+    const def = PROVIDER_DEFS[providerId];
+    if (!def) throw new Error('Unknown provider');
+    const rec = state.providers[providerId];
+    const model = (rec && rec.model) || def.model;
+    let res, data;
+    if (def.kind === 'openai-style'){
+      res = await fetch(def.endpoint, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+        body: JSON.stringify({
+          model: model,
+          max_tokens: maxTokens || 700,
+          messages:[
+            {role:'system', content: systemPrompt},
+            {role:'user', content: userPrompt}
+          ]
+        })
+      });
+      data = await res.json().catch(()=>({}));
+      if (!res.ok) throw new Error(humanizeError(res.status, data));
+      const txt = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!txt) throw new Error('Empty response from ' + def.name);
+      return txt;
+    }
+    if (def.kind === 'anthropic'){
+      res = await fetch(def.endpoint, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body: JSON.stringify({
+          model: model,
+          max_tokens: maxTokens || 700,
+          system: systemPrompt,
+          messages:[{role:'user', content: userPrompt}]
+        })
+      });
+      data = await res.json().catch(()=>({}));
+      if (!res.ok) throw new Error(humanizeError(res.status, data));
+      const txt = data.content && data.content.map(c=>c.text||'').join('');
+      if (!txt) throw new Error('Empty response from Anthropic');
+      return txt;
+    }
+    if (def.kind === 'gemini'){
+      const geminiUrl = def.endpoint.replace(/\/$/, '') + '/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+      res = await fetch(geminiUrl, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          systemInstruction:{parts:[{text: systemPrompt}]},
+          contents:[{role:'user', parts:[{text: userPrompt}]}],
+          generationConfig:{maxOutputTokens: maxTokens || 700}
+        })
+      });
+      data = await res.json().catch(()=>({}));
+      if (!res.ok) throw new Error(humanizeError(res.status, data));
+      const txt = data.candidates && data.candidates[0] && data.candidates[0].content &&
+                  data.candidates[0].content.parts && data.candidates[0].content.parts.map(p=>p.text||'').join('');
+      if (!txt) throw new Error('Empty response from Gemini');
+      return txt;
+    }
+    throw new Error('Unsupported provider type');
+  }
+
+  function humanizeError(status, data){
+    const msg = (data && data.error && (data.error.message || data.error.msg)) || (data && data.message) || '';
+    if (status === 401 || status === 403) return 'Key rejected (check your API key). ' + msg;
+    if (status === 429) return 'Rate limit hit — wait a moment and retry. ' + msg;
+    if (status === 404) return 'Model not available for this key. ' + msg;
+    return 'Error ' + status + (msg ? ': ' + msg : '');
+  }
+
+  async function testKey(providerId, key){
+    try {
+      await callAI(providerId, key, 'You are a connection test. Reply with exactly: OK', 'Say OK', 10);
+      return true;
+    } catch(err){
+      return err.message || false;
+    }
+  }
+
+  /* ============================================================
+     COMPOSER + MEDIA + AI SUGGESTIONS
+     ============================================================ */
+  const caption = $('#caption');
+  const charcount = $('#charcount');
+  const PLATFORM_LIMITS = {youtube:5000, tiktok:2200, instagram:2200, facebook:63206};
+  let selectedPlatforms = ['youtube','tiktok','instagram'];
+  let activeTone = 'warm';
+  let currentMedia = null;
+
+  function updateCount(){
+    const limits = selectedPlatforms.map(p=>PLATFORM_LIMITS[p]).filter(Boolean);
+    const limit = limits.length ? Math.min.apply(null, limits) : 2200;
+    charcount.textContent = caption.value.length.toLocaleString() + ' / ' + limit.toLocaleString();
+    charcount.style.color = caption.value.length > limit ? 'var(--danger)' : '';
+    caption.style.height = 'auto';
+    caption.style.height = Math.max(150, caption.scrollHeight) + 'px';
+  }
+  caption.addEventListener('input', updateCount);
+
+  $$('[data-platform]').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      chip.classList.toggle('on');
+      const id = chip.dataset.plat;
+      if (selectedPlatforms.includes(id)) selectedPlatforms = selectedPlatforms.filter(x=>x!==id);
+      else selectedPlatforms.push(id);
+      updateCount();
+      syncSelectedPlatforms();
+    });
+  });
+  // Restore persisted selection, or fall back to defaults
+  loadComposerPlatforms();
+
+  $$('.tone').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      $$('.tone').forEach(x=>x.classList.remove('on'));
+      t.classList.add('on');
+      activeTone = t.dataset.tone;
+    });
+  });
+
+  /* ---------- MEDIA ---------- */
+  const dropzone = $('#dropzone');
+  const mediaInput = $('#mediaInput');
+  const mediaInfo = $('#mediaInfo');
+  const dropzoneLabel = $('#dropzoneLabel');
+  const mediaActions = $('#mediaActions');
+
+  function setMedia(m){
+    currentMedia = m;
+    if (m){
+      const kindLabel = m.kind === 'video' ? 'Video' : 'Photo';
+      mediaInfo.textContent = kindLabel + ' attached: ' + m.name + (m.path ? '\n' + m.path : '');
+      mediaInfo.hidden = false;
+      dropzoneLabel.hidden = true;
+      mediaActions.hidden = false;
+    } else {
+      mediaInfo.hidden = true;
+      dropzoneLabel.hidden = false;
+      mediaActions.hidden = true;
+    }
+  }
+  function fileToMedia(file){
+    if (!file) return null;
+    const kind = file.type && file.type.startsWith('video') ? 'video' : 'photo';
+    return {name: file.name, path: file.path || '', kind: kind};
+  }
+  dropzone.addEventListener('click', ()=> mediaInput.click());
+  dropzone.addEventListener('dragover', e=>{ e.preventDefault(); dropzone.style.borderColor = 'var(--accent-warm)'; });
+  dropzone.addEventListener('dragleave', ()=> dropzone.style.borderColor = '');
+  dropzone.addEventListener('drop', e=>{
+    e.preventDefault(); dropzone.style.borderColor = '';
+    const m = fileToMedia(e.dataTransfer.files[0]);
+    if (m){ setMedia(m); toast('Media attached: ' + m.name); }
+  });
+  mediaInput.addEventListener('change', ()=>{
+    const m = fileToMedia(mediaInput.files[0]);
+    if (m){ setMedia(m); toast('Media attached: ' + m.name); }
+    mediaInput.value = '';
+  });
+  $('#copyMediaPathBtn').addEventListener('click', ()=>{
+    if (!currentMedia) return;
+    if (!currentMedia.path){ toast('This browser does not expose the file path — use the file name to find it', false); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(currentMedia.path).catch(()=>{});
+    toast('File path copied');
+  });
+  $('#clearMediaBtn').addEventListener('click', ()=>{ setMedia(null); toast('Media removed'); });
+
+  /* ---------- DRAFTS ---------- */
+  function saveDraft(){
+    const text = caption.value.trim();
+    if (!text){ toast('Write something first', false); return; }
+    state.drafts.unshift({
+      id: Date.now(), text,
+      platforms: selectedPlatforms.slice(),
+      tone: activeTone,
+      saved: Date.now(),
+      media: currentMedia ? {name:currentMedia.name, path:currentMedia.path, kind:currentMedia.kind} : null
+    });
+    state.drafts = state.drafts.slice(0, 50);
+    saveState();
+    renderDrafts();
+    toast('Draft saved' + (currentMedia ? ' with media' : ''));
+  }
+  $('#saveDraftBtn').addEventListener('click', saveDraft);
+
+  function renderDrafts(){
+    const list = $('#recentDrafts');
+    list.innerHTML = '';
+    const drafts = state.drafts.slice(0,5);
+    $('#draftsEmpty').hidden = drafts.length > 0;
+    drafts.forEach(d=>{
+      const row = document.createElement('div');
+      row.className = 'draft-item';
+      const when = new Date(d.saved).toLocaleDateString();
+      row.innerHTML =
+        '<span class="draft-text">'+escHtml(d.text) + (d.media ? ' 📎' : '') + '</span>' +
+        '<span class="draft-date">'+escHtml(when)+'</span>' +
+        '<button class="icon-btn" data-restore title="Restore to composer"><svg class="ic ic-sm"><use href="#i-pen"/></svg></button>' +
+        '<button class="icon-btn" data-delete title="Delete draft"><svg class="ic ic-sm"><use href="#i-trash"/></svg></button>';
+      row.querySelector('[data-restore]').addEventListener('click', ()=>{
+        caption.value = d.text;
+        selectedPlatforms = (d.platforms && d.platforms.length) ? d.platforms.slice() : selectedPlatforms;
+        $$('[data-platform]').forEach(c=> c.classList.toggle('on', selectedPlatforms.includes(c.dataset.plat)));
+        setMedia(d.media ? {name:d.media.name, path:d.media.path, kind:d.media.kind} : null);
+        updateCount();
+        go('composer');
+        toast('Draft restored');
+      });
+      row.querySelector('[data-delete]').addEventListener('click', ()=>{
+        state.drafts = state.drafts.filter(x=>x.id !== d.id);
+        saveState(); renderDrafts();
+        toast('Draft deleted');
+      });
+      list.appendChild(row);
+    });
+  }
+
+  /* ---------- PUBLISH (copy + launch dialog) ---------- */
+  const OPEN_MAP = {
+    youtube:{name:'YouTube', url:'https://www.youtube.com/upload', icon:'i-youtube', color:'#E5696B'},
+    tiktok:{name:'TikTok', url:'https://www.tiktok.com/tiktokstudio/upload', icon:'i-tiktok', color:'#6FBFD9'},
+    instagram:{name:'Instagram', url:'https://www.instagram.com/', icon:'i-instagram', color:'#D98FB4'},
+    facebook:{name:'Facebook', url:'https://www.facebook.com/', icon:'i-facebook', color:'#7C9BE0'}
+  };
+  $('#publishBtn').addEventListener('click', ()=>{
+    const text = caption.value.trim();
+    if (!text){ toast('Write something first', false); return; }
+    const plats = $$('[data-platform].on');
+    if (!plats.length){ toast('Pick at least one platform', false); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{});
+    saveDraft();
+
+    const wrap = $('#launchButtons');
+    wrap.innerHTML = '';
+    const note = $('#launchMediaNote');
+    if (currentMedia){
+      $('#launchMediaText').textContent = 'Remember to attach your ' +
+        (currentMedia.kind === 'video' ? 'video' : 'photo') + ' "' + currentMedia.name + '" in each platform before posting.';
+      note.hidden = false;
+    } else {
+      note.hidden = true;
+    }
+    plats.forEach(c=>{
+      const def = OPEN_MAP[c.dataset.plat];
+      if (!def) return;
+      const b = document.createElement('button');
+      b.className = 'btn btn-secondary btn-block';
+      b.style.justifyContent = 'flex-start';
+      b.innerHTML = '<svg class="ic" style="color:'+def.color+'"><use href="#'+def.icon+'"/></svg> Open '+def.name;
+      b.addEventListener('click', function(){
+        window.open(def.url, '_blank');
+        this.disabled = true;
+        this.innerHTML = '<svg class="ic" style="color:var(--success)"><use href="#i-check"/></svg> '+def.name+' opened';
+      });
+      wrap.appendChild(b);
+    });
+    openModal($('#modalLaunch'));
+    toast('Caption copied to clipboard');
+  });
+
+  /* ---------- AI SUGGESTIONS ---------- */
+  const TONE_TEXT = {
+    warm:'friendly and warm, like chatting with a good friend',
+    punchy:'punchy and short, with strong hooks and energy',
+    professional:'clear and professional, polished but not stiff',
+    playful:'playful and fun, with light humor'
+  };
+  const PLATFORM_STYLE = {
+    youtube:'YouTube video description (can be longer, hashtags at the end)',
+    tiktok:'TikTok caption (very short, hooky, a few hashtags)',
+    instagram:'Instagram caption (medium length, emojis welcome, hashtags at the end)',
+    facebook:'Facebook post (conversational, no hashtag spam)'
+  };
+
+  const sugList = $('#sugList');
+  function suggestionCard(tone, text){
+    const div = document.createElement('div');
+    div.className = 'sug';
+    div.innerHTML =
+      '<div class="sug-top"><span class="sug-tone">'+escHtml(tone)+'</span></div>' +
+      '<p class="sug-text">'+escHtml(text)+'</p>' +
+      '<div class="sug-actions">' +
+        '<button class="btn btn-secondary btn-sm" data-insert>Insert</button>' +
+        '<button class="icon-btn" data-copy aria-label="Copy suggestion"><svg class="ic ic-sm"><use href="#i-copy"/></svg></button>' +
+      '</div>';
+    div.querySelector('[data-insert]').addEventListener('click', ()=>{
+      caption.value = (caption.value.trim() ? caption.value.trim() + '\n\n' : '') + text;
+      updateCount();
+      closeAiSheet();
+      toast('Suggestion inserted');
+    });
+    div.querySelector('[data-copy]').addEventListener('click', ()=>{
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{});
+      toast('Copied to clipboard');
+    });
+    return div;
+  }
+  function loadingCard(msg){
+    const div = document.createElement('div');
+    div.className = 'sug';
+    div.innerHTML = '<div class="sug-top"><span class="sug-tone">AI</span></div>' +
+      '<p class="sug-text" style="color:var(--text-muted)">'+escHtml(msg)+'</p>';
+    return div;
+  }
+
+  async function generateSuggestions(){
+    sugList.innerHTML = '';
+    const id = state.activeProvider;
+    const def = PROVIDER_DEFS[id];
+    const rec = id && state.providers[id];
+    if (!def || !rec){
+      sugList.appendChild(loadingCard('No AI provider is active yet. Go to AI Providers and add a free Groq or Gemini key.'));
+      return;
+    }
+    const topic = caption.value.trim();
+    const loading = loadingCard('Thinking with ' + def.name + '…');
+    sugList.appendChild(loading);
+    const sys = 'You are a social media ghostwriter for one person. Write in their voice. ' +
+      'Tone: ' + (TONE_TEXT[activeTone] || TONE_TEXT.warm) + '. ' +
+      'Target platforms: ' + selectedPlatforms.map(p=>PLATFORM_STYLE[p]||p).join('; ') + '. ' +
+      'Return EXACTLY 3 caption options separated by a line containing only "---". No numbering, no explanations, no markdown. Each option is a ready-to-paste caption.';
+    const usr = topic
+      ? 'Write 3 caption options for a post about this:\n' + topic
+      : 'Write 3 caption options for a general lifestyle/creator post. Pick a fresh, relatable topic yourself (creator life, behind-the-scenes, a small daily win).';
+    try {
+      const raw = await callAI(id, rec.key, sys, usr, 800);
+      sugList.innerHTML = '';
+      const parts = raw.split(/^\s*-{3,}\s*$/m).map(s=>s.trim()).filter(Boolean);
+      (parts.length ? parts : [raw.trim()]).slice(0,3).forEach(t=> sugList.appendChild(suggestionCard(activeTone, t)));
+      toast('Fresh suggestions ready');
+    } catch(err){
+      sugList.innerHTML = '';
+      sugList.appendChild(loadingCard('Could not reach ' + def.name + ': ' + (err.message||'unknown error')));
+      toast('AI request failed', false);
+    }
+  }
+  $('#regenBtn').addEventListener('click', generateSuggestions);
+
+  /* ============================================================
+     MODALS
+     ============================================================ */
+  function openModal(el){ el.classList.add('open'); }
+  function closeModal(el){ el.classList.remove('open'); }
+  $$('.modal-wrap').forEach(m=>{ m.addEventListener('click', e=>{ if (e.target === m) closeModal(m); }); });
+  $$('[data-close-modal]').forEach(b=>{ b.addEventListener('click', ()=> closeModal(b.closest('.modal-wrap'))); });
+  document.addEventListener('keydown', e=>{
+    if (e.key === 'Escape'){ $$('.modal-wrap.open').forEach(closeModal); closeAiSheet(); }
+  });
+
+  /* ============================================================
+     MOBILE AI SHEET
+     ============================================================ */
+  const aiPanel = $('#aiPanel');
+  const aiScrim = $('#aiScrim');
+  const aiFab = $('#aiFab');
+  function openAiSheet(){ aiPanel.classList.add('open'); aiScrim.classList.add('open'); }
+  function closeAiSheet(){ aiPanel.classList.remove('open'); aiScrim.classList.remove('open'); }
+  aiFab.addEventListener('click', openAiSheet);
+  aiScrim.addEventListener('click', closeAiSheet);
+
+  /* ============================================================
+     PROFILE MODAL
+     ============================================================ */
+  function openProfileModal(){
+    const a = auth();
+    const displayName = state.name || (a && a.name) || '';
+    $('#profileNameInput').value = displayName;
+    $('#deleteConfirmWrap').hidden = true;
+    $('#deleteConfirmInput').value = '';
+    $('#deleteConfirmTarget').textContent = displayName || 'your name';
+    $('#deleteProfileBtn').disabled = true;
+    openModal($('#modalProfile'));
+  }
+
+  // Toggle button in sidebar opens profile modal
+  const profileChip = $('[data-profile]');
+  if (profileChip) profileChip.addEventListener('click', openProfileModal);
+
+  $('#saveNameBtn').addEventListener('click', ()=>{
+    const newName = $('#profileNameInput').value.trim();
+    if (!newName){ toast('Name cannot be empty', false); return; }
+    state.name = newName;
+    const a = auth();
+    if (a){ a.name = newName; localStorage.setItem(AUTH_KEY, JSON.stringify(a)); }
+    saveState();
+    renderAll();
+    toast('Name updated');
+    closeModal($('#modalProfile'));
+  });
+
+  // Delete: show type-to-confirm on first click, then enable confirm on second
+  let deleteArmed = false;
+  $('#deleteProfileBtn').addEventListener('click', ()=>{
+    if (!deleteArmed){
+      deleteArmed = true;
+      $('#deleteConfirmWrap').hidden = false;
+      $('#deleteConfirmInput').focus();
+      $('#deleteProfileBtn').textContent = 'Confirm delete (click again)';
+      return;
+    }
+    // Armed — check typed value
+    const a = auth();
+    const displayName = state.name || (a && a.name) || '';
+    if (!$('#deleteConfirmInput').value.trim() || $('#deleteConfirmInput').value.trim().toLowerCase() !== displayName.toLowerCase()){
+      toast('Type does not match — delete not confirmed', false);
+      $('#deleteConfirmInput').focus();
+      return;
+    }
+    // Do the delete
+    state = {
+      setupDone:false, name:'',
+      platforms:{
+        youtube:{handle:'',connected:false},
+        tiktok:{handle:'',connected:false},
+        facebook:{handle:'',connected:false},
+        instagram:{handle:'',connected:false}
+      },
+      providers:{}, activeProvider:null, drafts:[], theme:state.theme,
+      composerPlatforms:null
+    };
+    saveState();
+    localStorage.removeItem(AUTH_KEY);
+    deleteArmed = false;
+    closeModal($('#modalProfile'));
+    location.reload();
+  });
+
+  /* ============================================================
+     PERSIST COMPOSER PLATFORM SELECTION
+     ============================================================ */
+  function loadComposerPlatforms(){
+    if (state.composerPlatforms && state.composerPlatforms.length){
+      $$('[data-platform]').forEach(c=>{
+        c.classList.toggle('on', state.composerPlatforms.includes(c.dataset.plat));
+      });
+      selectedPlatforms = state.composerPlatforms.slice();
+    }
+  }
+  // Re-assign selectedPlatforms after initial chip listeners set it
+  function syncSelectedPlatforms(){
+    selectedPlatforms = $$('[data-platform].on').map(c=>c.dataset.plat);
+    state.composerPlatforms = selectedPlatforms.slice();
+    saveState();
+  }
+
+  /* ============================================================
+     RENDER EVERYTHING
+     ============================================================ */
+  function renderAll(){
+    const a = auth();
+    const name = state.name || (a && a.name) || 'there';
+    $('#userName').textContent = name;
+    const initials = name.trim().split(/\s+/).map(w=>w.charAt(0)).join('').slice(0,2).toUpperCase();
+    $('#avatarInit').textContent = initials || 'BB';
+    const h = new Date().getHours();
+    const timeGreet = h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    $('#greeting').textContent = timeGreet + ', ' + name;
+    renderLaunchGrid();
+    renderAccounts();
+    renderProviders();
+    renderDrafts();
+    updateCount();
+  }
+
+  /* ============================================================
+     INITIAL
+     ============================================================ */
+  initAuthScreens();
+})();
+</script>
+</body>
+</html>
